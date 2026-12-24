@@ -5,3 +5,7 @@ quality_lab:
       type: duckdb
       path: "{{ env_var('LAB_DB', 'lab.duckdb') }}"
       threads: 4
+      config_options:
+        # Keeps lab.duckdb readable by tools still on DuckDB 1.5, such as the VS Code extension.
+        # Only applies when the file is created.
+        storage_compatibility_version: v1.5.0
