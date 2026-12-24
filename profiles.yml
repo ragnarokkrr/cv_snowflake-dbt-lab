@@ -1,0 +1,7 @@
+quality_lab:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('LAB_DB', 'lab.duckdb') }}"
+      threads: 4

@@ -1,0 +1,10 @@
+version: 2
+snapshots:
+  - name: supplier_history
+    description: Keeps every version of a supplier, so a lot can be judged by the approval status at the time.
+    relation: ref('clean_suppliers')
+    config:
+      schema: clean
+      unique_key: supplier_id
+      strategy: check
+      check_cols: [approval_status, country]

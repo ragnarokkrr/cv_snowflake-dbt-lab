@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: lot_quality
+    description: One row per existing lot, with supplier, material and inspection result.
+    columns:
+      - name: lot_id
+        data_tests: [unique, not_null]
+  - name: supplier_quality_monthly
+    description: Rejection rate per supplier and month.
+    columns:
+      - name: supplier_id
+        data_tests: [not_null]
+      - name: rejection_rate
+        data_tests: [not_null]

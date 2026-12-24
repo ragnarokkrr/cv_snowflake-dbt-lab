@@ -1,0 +1,9 @@
+supplier_id,supplier_name,country,approval_status,updated_at
+S01,Supplier 01,IE,approved,2026-01-01 00:00:00
+S02,Supplier 02,DE,approved,2026-01-01 00:00:00
+S03,Supplier 03,US,approved,2026-01-01 00:00:00
+S04,Supplier 04,IE,approved,2026-01-01 00:00:00
+S05,Supplier 05,CR,approved,2026-01-01 00:00:00
+S06,Supplier 06,IE,approved,2026-01-01 00:00:00
+S07,Supplier 07,US,approved,2026-01-01 00:00:00
+S08,Supplier 08,IE,approved,2026-01-01 00:00:00

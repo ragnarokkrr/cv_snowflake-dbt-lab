@@ -1,0 +1,13 @@
+version: 2
+seeds:
+  - name: raw_suppliers
+    description: Supplier master, as an ERP would export it.
+    config: {column_types: {updated_at: timestamp}}
+  - name: raw_materials
+    description: Material master.
+  - name: raw_lot_changes
+    description: Change data capture feed for lots. Contains duplicates and changes that arrive late.
+    config: {column_types: {changed_at: timestamp, ingested_at: timestamp}}
+  - name: raw_inspections
+    description: Incoming inspection results.
+    config: {column_types: {inspected_at: timestamp}}

@@ -1,0 +1,24 @@
+name: quality_lab
+version: "1.0.0"
+config-version: 2
+profile: quality_lab
+model-paths: [models]
+seed-paths: [seeds]
+snapshot-paths: [snapshots]
+analysis-paths: [analyses]
+test-paths: [tests]
+clean-targets: [target, dbt_packages]
+vars:
+  # Only changes ingested up to this time are visible. Lets a run simulate an earlier load.
+  load_through: "2099-01-01"
+seeds:
+  quality_lab:
+    +schema: raw
+models:
+  quality_lab:
+    clean:
+      +schema: clean
+      +materialized: view
+    business:
+      +schema: business
+      +materialized: table

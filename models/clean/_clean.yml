@@ -1,0 +1,53 @@
+version: 2
+models:
+  - name: clean_suppliers
+    description: One row per supplier.
+    columns:
+      - name: supplier_id
+        data_tests: [unique, not_null]
+  - name: clean_materials
+    description: One row per material.
+    columns:
+      - name: material_id
+        data_tests: [unique, not_null]
+  - name: clean_inspections
+    description: One row per inspection.
+    columns:
+      - name: inspection_id
+        data_tests: [unique, not_null]
+      - name: lot_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('clean_lots'), field: lot_id}
+  - name: clean_lots
+    description: Current state per lot. Deleted lots stay, flagged with is_deleted.
+    columns:
+      - name: lot_id
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments: {values: [received, in_inspection, released, rejected, cancelled]}
+      - name: supplier_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('clean_suppliers'), field: supplier_id}
+
+unit_tests:
+  - name: late_change_does_not_overwrite_newer_state
+    model: clean_lots
+    overrides:
+      macros: {is_incremental: true}
+    given:
+      - input: ref('raw_lot_changes')
+        rows:
+          - {source_seq: 1, op: I, lot_id: L1, status: received, ingested_at: "2026-01-01 00:00:00"}
+          - {source_seq: 3, op: U, lot_id: L1, status: released, ingested_at: "2026-01-03 00:00:00"}
+          - {source_seq: 2, op: U, lot_id: L1, status: in_inspection, ingested_at: "2026-01-05 00:00:00"}
+      - input: this
+        format: sql  # dict rows would need the table to exist already
+        rows: |
+          select 'L1' as lot_id, cast('2026-01-03 00:00:00' as timestamp) as last_ingested_at
+    expect:
+      rows:
+        - {lot_id: L1, status: released, source_seq: 3}
