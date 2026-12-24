@@ -6,3 +6,5 @@ dbt_packages/
 *.duckdb.wal
 .env
 .user.yml
+.ipynb_checkpoints/
+__pycache__/
